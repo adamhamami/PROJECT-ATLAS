@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-atlas"
+version = "0.1.1"
+description = "Local-first personal AI system with controlled agent orchestration and hybrid knowledge retrieval."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "Proprietary - personal project" }
+authors = [{ name = "PROJECT ATLAS" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "httpx>=0.27,<1", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+api = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1"]
+rag = ["faiss-cpu>=1.15.1,<1.17", "rank-bm25>=0.2,<1", "numpy>=2,<3", "requests>=2.32,<3"]
+rerank = ["sentence-transformers>=6.3,<7"]
+agent = ["langgraph>=1.2.20,<1.3", "langchain-core>=1.4.7,<2"]
+eval = ["ragas>=0.4.3,<0.5"]
+observability = ["mlflow>=3.18,<3.19"]
+research = ["ddgs>=9,<10"]
+monitor = ["psutil>=6.1,<8"]
+finetuning = [
+  "transformers>=4.48,<5",
+  "datasets>=3,<5",
+  "accelerate>=1,<2",
+  "peft>=0.14,<1",
+  "trl>=0.15,<1",
+  "bitsandbytes>=0.45,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.setuptools.package-data]
+atlas = ["ui/*.html"]

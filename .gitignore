@@ -1,0 +1,46 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+logs/*
+!logs/.gitkeep
+data/private/
+data/memory/
+data/cache/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+# Protected source artifacts are kept in the isolated workspace, not Git.
+vendor/hybrid_rag_source/data/indexes/
+# Large experimental artifacts
+*.faiss
+*.npz
+
+# User-supplied archives and preserved vendor snapshot (kept in workspace, not Git)
+inputs/
+vendor/
+data/
+workspace/
+
+# Contains source-corpus excerpts for human review; keep out of Git history
+reports/gold_adjudication_worklist.jsonl
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+logs/
+backups/
+_remediation_v1/
+_rrf_patch/
+_source_integrity_v2/
+reports/
